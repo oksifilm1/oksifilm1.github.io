@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Окси — программы обучения Reels</title>
+<meta name="description" content="Программы обучения Окси: «Заработай на Reels» за 14 дней и REELS CREATOR за 2 месяца.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Manrope:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cherry:#4B1522;
+  --cherry-deep:#2E0B14;
+  --powder:#EBC6CF;
+  --rose:#D9879C;
+  --milk:#F7EEE9;
+  --peach:#EFD6C8;
+  --ink:#2A0E15;
+  --display:"Dela Gothic One", "Arial Black", sans-serif;
+  --body:"Manrope", system-ui, sans-serif;
+  --script:"Marck Script", cursive;
+  --wrap:min(1200px, 100% - 40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);color:var(--ink);background:var(--milk);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+img{object-fit:cover;width:100%;height:100%}
+a{color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;letter-spacing:-.01em}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0}
+p{max-width:60ch}
+.ph{overflow:hidden;background:var(--peach)}
+
+/* кнопка в Telegram — единственное действие на странице */
+.tg{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;background:var(--powder);color:var(--cherry);transition:transform .15s, background .2s}
+.tg:hover{background:#fff}
+.tg:active{transform:scale(.97)}
+.tg svg{width:22px;height:22px;flex:none}
+.tg.dark{background:var(--cherry);color:var(--milk)}
+.tg.dark:hover{background:var(--cherry-deep)}
+.tg.big{font-size:clamp(18px,2vw,22px);padding:22px 40px}
+
+/* шапка */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+.top.solid{background:var(--cherry)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{font-family:var(--display);font-size:24px;text-decoration:none;color:var(--powder);white-space:nowrap}
+.logo span{font-family:var(--script);font-size:22px;color:var(--milk);margin-left:6px}
+.top nav{display:flex;gap:24px;font-weight:600;font-size:15px;color:var(--milk)}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1;color:var(--powder)}
+.top .tg{padding:10px 20px;font-size:14px}
+.top .tg svg{width:18px;height:18px}
+@media (max-width:820px){.top nav{display:none}}
+@media (max-width:420px){.logo span{display:none}}
+
+/* первый экран */
+.hero{position:relative;height:100svh;min-height:620px;max-height:980px;overflow:hidden;background:var(--cherry);color:var(--milk)}
+.hero .ph{position:absolute;inset:0}
+.hero img{object-position:50% 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,11,20,.5),rgba(46,11,20,0) 30%,rgba(46,11,20,0) 55%,rgba(46,11,20,.85))}
+.hero-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:10px}
+.hero-title{font-family:var(--body);letter-spacing:0;line-height:1.35;font-weight:600;font-size:clamp(17px,1.6vw,20px);max-width:28ch}
+.hero-meta .script{font-size:clamp(30px,3.4vw,44px);color:var(--powder);transform:rotate(-4deg);line-height:1}
+.hero-word{font-family:var(--display);color:var(--powder);font-size:clamp(64px,21vw,360px);line-height:.76;letter-spacing:-.045em;text-align:center;white-space:nowrap;margin-bottom:-.05em;user-select:none}
+.blob{position:absolute;z-index:3;right:8%;top:22%;width:clamp(80px,10vw,160px);filter:drop-shadow(0 24px 30px rgba(46,11,20,.45));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}
+
+/* бегущая строка */
+.ticker{background:var(--powder);color:var(--cherry);overflow:hidden;border-block:2px solid var(--cherry)}
+.ticker-track{display:flex;width:max-content;animation:run 40s linear infinite}
+.ticker span{font-family:var(--display);font-size:clamp(24px,3.4vw,42px);padding:12px 0;white-space:nowrap}
+.ticker i{font-style:normal;margin:0 .55em;color:var(--rose)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* вступление с мозаикой */
+.intro{padding:120px 0;background:var(--milk);overflow:hidden}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.intro h2{font-size:clamp(38px,5vw,68px);color:var(--cherry)}
+.intro h2 .script{display:block;font-size:.62em;color:var(--rose);margin-top:.15em}
+.intro p{margin-top:22px}
+.intro .choose{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.chip{display:inline-flex;flex-direction:column;padding:16px 22px;border-radius:16px;border:2px solid var(--cherry);text-decoration:none;color:var(--cherry);font-weight:700;transition:background .2s,color .2s}
+.chip small{font-weight:500;font-size:13px;opacity:.75}
+.chip:hover{background:var(--cherry);color:var(--powder)}
+.mosaic{position:relative;height:clamp(440px,50vw,640px)}
+.mosaic .ph{position:absolute;border-radius:4px;box-shadow:0 24px 50px rgba(75,21,34,.22)}
+.mosaic .m1{width:56%;height:78%;left:0;top:0}
+.mosaic .m2{width:44%;height:52%;right:0;top:12%;transform:rotate(3deg)}
+.mosaic .m3{width:40%;height:42%;left:34%;bottom:0;transform:rotate(-4deg);border:8px solid var(--milk)}
+@media (max-width:860px){.intro-grid{grid-template-columns:1fr}.mosaic{height:120vw;max-height:560px}}
+
+/* общий вид программы */
+.prog{padding:120px 0;position:relative}
+.prog-head > *,.intro-grid > *{min-width:0}
+.prog-head{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:end}
+.prog .kicker{font-family:var(--script);font-size:clamp(28px,3vw,40px);line-height:1}
+.prog h2{font-size:clamp(40px,9vw,130px);line-height:.86;margin:12px 0 24px;letter-spacing:-.03em}
+.prog .lead{font-size:clamp(17px,1.5vw,19px)}
+.facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.fact{border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px}
+.fact b{font-family:var(--display);font-weight:400;font-size:22px;margin-right:6px}
+.prog-photo{aspect-ratio:4/5;border-radius:4px}
+.label{font-family:var(--display);font-size:clamp(28px,3.4vw,46px);margin:90px 0 30px;line-height:1}
+.label .script{font-size:.7em;display:block;margin-bottom:6px}
+
+/* карточки модулей */
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.mod{border-radius:6px;padding:30px 30px 34px;position:relative}
+.mod .n{font-family:var(--display);font-size:15px;display:block;margin-bottom:12px;opacity:.7}
+.mod h3{font-size:clamp(22px,2.2vw,30px);line-height:1.05;margin-bottom:16px}
+.mod ul{list-style:none;display:grid;gap:8px;font-size:15.5px}
+.mod li{padding-left:22px;position:relative}
+.mod li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55}
+.mod.wide{grid-column:1/-1}
+.mod.wide ul{grid-template-columns:1fr 1fr;column-gap:30px}
+.mod .note{margin-top:14px;font-weight:600;font-size:15px}
+.mod.bonus{border:2px dashed currentColor}
+.mod.bonus .n{opacity:1}
+@media (max-width:760px){.mods{grid-template-columns:1fr}.mod.wide ul{grid-template-columns:1fr}}
+
+/* онлайн: плеер, плашки, формат */
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 0 rgba(255,59,92,.6);animation:pulse 1.8s infinite;margin-right:8px;vertical-align:middle}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+.small .fact.online{background:var(--cherry);color:var(--milk)}
+.player{background:var(--cherry);border-radius:18px;padding:12px;box-shadow:0 30px 60px rgba(75,21,34,.3);transform:rotate(1.5deg)}
+.screen{position:relative;aspect-ratio:4/4.4;border-radius:10px;overflow:hidden;background:var(--cherry-deep)}
+.screen img{position:absolute;inset:0}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,11,20,.45),transparent 30%,transparent 55%,rgba(46,11,20,.85))}
+.live{position:absolute;z-index:2;left:14px;top:14px;background:rgba(46,11,20,.7);backdrop-filter:blur(6px);color:var(--milk);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px}
+.play{position:absolute;z-index:2;left:50%;top:46%;translate:-50% -50%;width:78px;height:78px;border-radius:50%;background:rgba(235,198,207,.92);color:var(--cherry);display:grid;place-items:center;box-shadow:0 10px 30px rgba(46,11,20,.4)}
+.play svg{width:32px;margin-left:4px}
+.bar{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;color:var(--milk)}
+.bar b{display:block;font-family:var(--display);font-weight:400;font-size:20px;margin-bottom:10px}
+.track{display:block;height:5px;border-radius:5px;background:rgba(247,238,233,.3);overflow:hidden}
+.track i{display:block;height:100%;width:22%;background:var(--powder);border-radius:5px}
+.bar small{display:block;margin-top:6px;font-size:12px;opacity:.8}
+.playlist{list-style:none;margin-top:10px;display:grid;gap:4px}
+.playlist li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:8px;color:var(--peach);font-size:14px;font-weight:600}
+.playlist li span{font-family:var(--display);font-size:13px;color:var(--rose)}
+.playlist li.on{background:rgba(235,198,207,.14);color:var(--milk)}
+.playlist li.more{color:var(--rose);font-weight:500}
+.format{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.format > div{background:var(--cherry);color:var(--milk);border-radius:6px;padding:26px 24px}
+.format > div:first-child{background:var(--milk);color:var(--cherry)}
+.format .ic{width:46px;height:46px;border-radius:50%;background:var(--powder);color:var(--cherry);display:grid;place-items:center;margin-bottom:18px}
+.format .ic svg{width:22px}
+.format b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1;margin-bottom:8px}
+.format p{font-size:15px;opacity:.85}
+.pi{display:inline-block;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;margin-right:8px}
+@media (max-width:960px){.format{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.format{grid-template-columns:1fr}.player{transform:none}.screen{aspect-ratio:4/3.9}.play{top:36%;width:62px;height:62px}.bar b{font-size:18px}}
+
+/* итог программы */
+.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.get{padding:22px 24px;border-radius:6px;font-weight:600;font-size:16px;line-height:1.4;display:flex;gap:12px}
+.get::before{content:"✦";flex:none}
+@media (max-width:860px){.gets{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.gets{grid-template-columns:1fr}}
+
+/* малая программа — светлая */
+.small{background:var(--powder);color:var(--cherry)}
+.small .kicker{color:var(--rose)}
+.small .fact{background:var(--milk)}
+.small .fact.hot{background:var(--cherry);color:var(--powder)}
+.small .mod{background:var(--milk)}
+.small .mod:nth-child(4n+2),.small .mod:nth-child(4n+3){background:var(--peach)}
+.small .mod.bonus{background:transparent}
+.small .get{background:var(--milk)}
+.small .label .script{color:var(--rose)}
+
+/* большая программа — тёмная */
+.big{background:var(--cherry);color:var(--milk)}
+.big h2,.big .label{color:var(--powder)}
+.big .kicker,.big .label .script{color:var(--peach)}
+.big .lead{color:var(--peach)}
+.big .fact{background:rgba(235,198,207,.12);color:var(--milk)}
+.big .fact.hot{background:var(--powder);color:var(--cherry)}
+.big .mod{background:rgba(235,198,207,.08);border:1px solid rgba(235,198,207,.2)}
+.big .mod h3{color:var(--powder)}
+.big .mod ul{color:var(--peach)}
+.big .get{background:var(--powder);color:var(--cherry)}
+.month{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:60px 0 22px;padding-top:24px;border-top:2px solid rgba(235,198,207,.3)}
+.month h3{font-size:clamp(26px,3vw,40px);color:var(--powder)}
+.month p{color:var(--peach);font-weight:600}
+.learn{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.learn div{border-top:2px solid var(--powder);padding-top:16px}
+.learn b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.15;color:var(--powder);margin-bottom:10px}
+.learn p{font-size:14.5px;color:var(--peach)}
+.who{columns:2;column-gap:40px;list-style:none}
+.who li{break-inside:avoid;padding:14px 0 14px 34px;position:relative;border-bottom:1px solid rgba(235,198,207,.2);color:var(--peach)}
+.who li::before{content:"✦";position:absolute;left:4px;color:var(--powder)}
+@media (max-width:960px){.learn{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.learn{grid-template-columns:1fr}.who{columns:1}}
+@media (max-width:860px){.prog-head{grid-template-columns:1fr}.prog-photo{aspect-ratio:4/3.4}}
+
+/* ниши — чистая типографика */
+.niches{margin-top:10px}
+.niche{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,320px);gap:20px;align-items:center;padding:22px 0;border-bottom:2px solid rgba(235,198,207,.3)}
+.niche:first-child{border-top:2px solid rgba(235,198,207,.3)}
+.niche .n{font-family:var(--display);color:var(--peach);font-size:18px}
+.niche .w{font-family:var(--display);font-size:clamp(26px,6.4vw,92px);line-height:.9;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:2px var(--powder);transition:color .3s}
+.niche:hover .w,.niche:nth-child(odd) .w{color:var(--powder)}
+.niche:nth-child(odd):hover .w{color:transparent}
+.niche p{font-size:15px;color:var(--peach)}
+@media (max-width:760px){.niche{grid-template-columns:40px minmax(0,1fr)}.niche p{grid-column:2}.niche .w{font-size:7.3vw;-webkit-text-stroke-width:1.5px}}
+
+/* фэшн-лента */
+.reel{background:var(--milk);padding:90px 0;overflow:hidden}
+.reel h2{font-size:clamp(40px,7vw,104px);color:var(--cherry);text-align:center;line-height:.9}
+.reel h2 .script{display:block;font-size:.4em;color:var(--rose)}
+.reel-track{display:flex;gap:14px;width:max-content;margin-top:50px;animation:run 60s linear infinite}
+.reel:hover .reel-track{animation-play-state:paused}
+.reel-track .ph{width:clamp(200px,22vw,300px);aspect-ratio:9/16;border-radius:14px;flex:none}
+.reel-track .ph:nth-child(even){margin-top:40px}
+
+/* слова Окси */
+.quote{background:var(--peach);padding:110px 0;text-align:center}
+.quote blockquote{font-family:var(--display);font-size:clamp(28px,4vw,54px);line-height:1.08;color:var(--cherry);max-width:22ch;margin:0 auto}
+.quote .sign{font-family:var(--script);font-size:42px;color:var(--rose);margin-top:22px}
+
+/* финал */
+.final{position:relative;min-height:90vh;display:grid;place-items:center;text-align:center;color:var(--milk);overflow:hidden;background:var(--cherry)}
+.final .ph{position:absolute;inset:0}
+.final .ph img{object-position:50% 30%}
+.final::after{content:"";position:absolute;inset:0;background:rgba(46,11,20,.55)}
+.final-in{position:relative;z-index:2;padding:100px 20px}
+.final h2{font-size:clamp(52px,10vw,150px);line-height:.88;color:var(--powder)}
+.final h2 .script{display:block;font-size:.4em;color:var(--milk)}
+.final p{margin:26px auto 36px;font-size:18px;color:var(--peach)}
+
+footer{background:var(--cherry-deep);color:var(--peach);padding:30px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;opacity:.75}
+
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--cherry);color:var(--milk);padding:14px 22px;border-radius:999px;font-weight:600;z-index:120;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 40px);text-align:center}
+.toast.show{opacity:1}
+
+@media (max-width:600px){
+  .prog h2{font-size:11.5vw}
+  .intro,.prog,.quote{padding:76px 0}
+  .label{margin:60px 0 22px}
+  .mod{padding:24px 22px 26px}
+  .tg.big{padding:18px 28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="chA" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#f3dfe5"/><stop offset=".45" stop-color="#b9a2a9"/>
+      <stop offset=".62" stop-color="#5d4249"/><stop offset=".78" stop-color="#d9c3ca"/><stop offset="1" stop-color="#7a5b63"/>
+    </radialGradient>
+    <linearGradient id="chB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <symbol id="blob" viewBox="0 0 200 200">
+      <path fill="url(#chA)" d="M101 14c28-2 61 14 72 42 11 27-7 46-4 70 3 25 13 45-6 58-20 14-46-4-70-2-24 2-44 14-60-1-17-16-11-42-17-64-6-23-21-43-8-64 13-22 41-21 61-29 11-5 21-9 32-10z"/>
+      <path fill="url(#chB)" d="M64 40c18-12 50-14 63-4-20-2-45 4-61 19-11 10-17 25-25 24-9-1 6-28 23-39z"/>
+      <ellipse cx="128" cy="150" rx="22" ry="9" fill="#fff" opacity=".35" transform="rotate(-25 128 150)"/>
+    </symbol>
+    <symbol id="tgi" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5zM9 13.4l9.6-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4L9 13.4z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top-bar">
+  <div class="wrap">
+    <a href="#hero" class="logo">ОКСИ<span>reels school</span></a>
+    <nav aria-label="Программы">
+      <a href="#small">Заработай на Reels</a>
+      <a href="#big">REELS CREATOR</a>
+    </nav>
+    <a class="tg" data-tg href="https://t.me/oksifilm1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tgi"/></svg>Хочу учиться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="ph"><img src="img/1662532577856-e8ee8b138a8b-1600.jpg" alt="" fetchpriority="high"></div>
+    <svg class="blob" aria-hidden="true"><use href="#blob"/></svg>
+    <div class="hero-in">
+      <div class="wrap hero-meta">
+        <h1 class="hero-title">Программа обучения от Окси: снимай и монтируй Reels, за которые платят</h1>
+        <span class="script">твоя новая профессия</span>
+      </div>
+      <div class="hero-word" aria-hidden="true">REELS</div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>онлайн<i>✦</i>видеоуроки<i>✦</i>сценарии<i>✦</i>съёмка<i>✦</i>монтаж в CapCut<i>✦</i>визуал<i>✦</i>тренды<i>✦</i>клиенты<i>✦</i>доход<i>✦</i></span>
+      <span>онлайн<i>✦</i>видеоуроки<i>✦</i>сценарии<i>✦</i>съёмка<i>✦</i>монтаж в CapCut<i>✦</i>визуал<i>✦</i>тренды<i>✦</i>клиенты<i>✦</i>доход<i>✦</i></span>
+    </div>
+  </div>
+
+  <section class="intro">
+    <div class="wrap intro-grid">
+      <div>
+        <h2>Reels — это не просто короткие видео<span class="script">это инструмент, за которым стоят деньги</span></h2>
+        <p>Короткие видео продвигают личные бренды, экспертов и бизнес. За качественным контентом стоят клиенты, охваты и реальный доход — а значит, нужны люди, которые умеют его создавать.</p>
+        <p>Ниже — две программы. Выбирай свой темп.</p>
+        <div class="choose">
+          <a class="chip" href="#small">Заработай на Reels<small>онлайн, 14 дней</small></a>
+          <a class="chip" href="#big">REELS CREATOR<small>2 месяца</small></a>
+        </div>
+      </div>
+      <div class="mosaic" aria-hidden="true">
+        <div class="ph m1"><img loading="lazy" src="img/1562151270-c7d22ceb586a-900.jpg" alt=""></div>
+        <div class="ph m2"><img loading="lazy" src="img/1470259078422-826894b933aa-700.jpg" alt=""></div>
+        <div class="ph m3"><img loading="lazy" src="img/1768696083080-15d4218ce844-700.jpg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПРОГРАММА 1 ===== -->
+  <section class="prog small" id="small">
+    <div class="wrap">
+      <div class="prog-head">
+        <div>
+          <span class="kicker">онлайн-обучение · 14 дней до новой профессии</span>
+          <h2>Заработай на Reels</h2>
+          <p class="lead">Научись создавать Reels, которые привлекают внимание, продают и помогают бизнесу расти. За 2 недели пройдёшь путь от знакомства с форматом до готового продукта, который сможешь продавать клиентам. Всё обучение проходит онлайн, в видеоуроках.</p>
+          <div class="facts"><span class="fact online"><i class="dot"></i><b>онлайн</b>видеоуроки</span><span class="fact"><b>14</b>дней</span><span class="fact"><b>7</b>блоков + бонус</span><span class="fact hot"><b>40 000</b>₽</span></div>
+        </div>
+        <div class="player" aria-label="Видеоурок онлайн">
+          <div class="screen">
+            <img loading="lazy" src="img/1617329763497-a77e1dccda5c-900.jpg" alt="">
+            <span class="live"><i class="dot"></i>онлайн · видеоурок 01</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+            <div class="bar"><b>Погружение в мир Reels</b><span class="track"><i></i></span><small>04:12 / 18:40</small></div>
+          </div>
+          <ol class="playlist">
+            <li class="on"><span>01</span>Погружение в мир Reels</li>
+            <li><span>02</span>Форматы и визуальная эстетика</li>
+            <li><span>03</span>Сценарии, идеи и насмотренность</li>
+            <li class="more">+ ещё 4 блока и бонусный созвон</li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="label"><span class="script">полностью онлайн</span>Как проходит обучение</p>
+      <div class="format">
+        <div><span class="ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span><b>Видеоуроки</b><p>Каждая тема программы — в видео: смотришь, повторяешь, делаешь сама.</p></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><b>Онлайн</b><p>Учишься из любого города, никуда не нужно ездить.</p></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></span><b>Обратная связь</b><p>Поддержка и ответы на вопросы на протяжении всего обучения.</p></div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><b>Онлайн-созвон</b><p>Бонусный созвон про твой личный бренд и позиционирование.</p></div>
+      </div>
+
+      <p class="label"><span class="script">что будет в видеоуроках</span>Программа</p>
+      <div class="mods">
+        <article class="mod"><span class="n"><i class="pi"></i>Видеоурок 01</span><h3>Погружение в мир Reels</h3><ul>
+          <li>Что такое Reels и почему формат стал must-have для бизнеса</li><li>Для чего нужны короткие видео и какие задачи они решают</li><li>Кто заказывает Reels и кто готов за них платить</li><li>Какую ценность получает клиент от качественного видео</li></ul></article>
+        <article class="mod"><span class="n"><i class="pi"></i>Видеоурок 02</span><h3>Форматы и визуальная эстетика</h3><ul>
+          <li>Разновидности и форматы Reels</li><li>Какие видео работают на охваты, вовлечение и продажи</li><li>Визуальная составляющая и актуальные тренды</li><li>Как создавать контент, который хочется досматривать и сохранять</li></ul></article>
+        <article class="mod"><span class="n"><i class="pi"></i>Видеоурок 03</span><h3>Сценарии, идеи и насмотренность</h3><ul>
+          <li>Как писать цепляющие сценарии</li><li>Где искать идеи и вдохновение</li><li>Как развивать насмотренность</li><li>Поиск референсов и адаптация идей под конкретную нишу</li><li>Контент, который выделяет бренд среди конкурентов</li></ul></article>
+        <article class="mod bonus"><span class="n">✦ Дополнительный онлайн-созвон</span><h3>Твой личный бренд</h3><ul>
+          <li>Определим твою индивидуальность и позиционирование</li><li>Выявим сильные стороны и особенности личного бренда</li><li>Составим контент-план для твоего продвижения как специалиста</li></ul></article>
+        <article class="mod wide"><span class="n"><i class="pi"></i>Видеоурок 04</span><h3>Профессиональная съёмка Reels</h3><ul>
+          <li>Настройка камеры и работа с экспозицией</li><li>Петличные микрофоны</li><li>Суфлёр</li><li>Визуальные крючки, которые удерживают внимание</li><li>Свет: естественные и искусственные источники</li><li>Съёмка со штатива</li><li>Взаимодействие с клиентом на съёмке</li></ul></article>
+        <article class="mod wide"><span class="n"><i class="pi"></i>Видеоурок 05</span><h3>Монтаж Reels с нуля в CapCut</h3><ul>
+          <li>Организация материала и сроки сдачи</li><li>Нарезка и склейка исходников</li><li>Субтитры, сочетание шрифтов, типографика</li><li>Пакеты шрифтов и футажей</li><li>Вставки, эффекты и визуальные переходы</li><li>Маски и работа со слоями</li><li>Озвучка голосом и телесуфлёр</li><li>Звуковые эффекты и саунд-дизайн</li><li>Работа с исходным голосом и аудиодорожками</li><li>Базовая ретушь</li><li>Правильное сохранение и экспорт</li></ul>
+          <p class="note">Всё обучение монтажу — в CapCut, от первых действий до готового Reels.</p></article>
+        <article class="mod"><span class="n"><i class="pi"></i>Видеоурок 06</span><h3>Формирование стоимости услуг</h3><ul>
+          <li>Как оценивать свою работу</li><li>Из чего складывается стоимость Reels</li><li>Как формировать прайс на съёмку и монтаж</li><li>Как рассчитывать стоимость пакетов услуг</li></ul></article>
+        <article class="mod"><span class="n"><i class="pi"></i>Видеоурок 07</span><h3>Продажи и работа с клиентами</h3><ul>
+          <li>Где искать первых заказчиков</li><li>Как презентовать свои услуги</li><li>Как продавать съёмку и монтаж Reels</li><li>Как общаться с клиентами и выстраивать сотрудничество</li><li>Как превратить разовый заказ в постоянное сотрудничество</li></ul></article>
+      </div>
+
+      <p class="label"><span class="script">через 2 недели у тебя будут</span>Результат</p>
+      <div class="gets">
+        <div class="get">Базовые навыки съёмки и монтажа Reels</div>
+        <div class="get">Понимание, как работать с клиентами и организовывать съёмку</div>
+        <div class="get">Навык формирования стоимости и продажи своих услуг</div>
+        <div class="get">Исходники для монтажа, чтобы собрать свои первые работы</div>
+        <div class="get">Обратная связь и поддержка на протяжении обучения</div>
+        <div class="get">Специальная скидка на основное обучение MS 5.0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- фэшн-лента -->
+  <section class="reel" aria-label="Визуал">
+    <div class="wrap"><h2><span class="script">контент, который хочется</span>досматривать и сохранять</h2></div>
+    <div class="reel-track" aria-hidden="true">
+      <div class="ph"><img loading="lazy" src="img/1509631179647-0177331693ae-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1779398645805-d0ff0a93665f-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1515886657613-9f3515b0c78f-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1653152707179-125e4e184a0b-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1704208316515-a32f81e373ef-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1617329763497-a77e1dccda5c-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1664515226058-03952a19bd76-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1585229593095-c13611c75eaa-600.jpg" alt=""></div>
+      <!-- повтор для бесшовной прокрутки -->
+      <div class="ph"><img loading="lazy" src="img/1509631179647-0177331693ae-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1779398645805-d0ff0a93665f-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1515886657613-9f3515b0c78f-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1653152707179-125e4e184a0b-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1704208316515-a32f81e373ef-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1617329763497-a77e1dccda5c-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1664515226058-03952a19bd76-600.jpg" alt=""></div>
+      <div class="ph"><img loading="lazy" src="img/1585229593095-c13611c75eaa-600.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <!-- ===== ПРОГРАММА 2 ===== -->
+  <section class="prog big" id="big">
+    <div class="wrap">
+      <div class="prog-head">
+        <div>
+          <span class="kicker">от новичка до востребованного Reels-мейкера</span>
+          <h2>REELS CREATOR</h2>
+          <p class="lead">Освой профессию, которая объединяет творчество, визуал и заработок. Пройдёшь полный путь создания Reels: от идеи и сценария до профессиональной съёмки, монтажа и работы с реальными клиентами.</p>
+          <div class="facts"><span class="fact"><b>2</b>месяца</span><span class="fact"><b>8</b>недель</span><span class="fact"><b>4</b>ниши на практике</span><span class="fact hot"><b>110 000</b>₽</span></div>
+        </div>
+        <div class="ph prog-photo"><img loading="lazy" src="img/1779675790062-382b04e784b5-900.jpg" alt=""></div>
+      </div>
+
+      <p class="label"><span class="script">программа подойдёт, если ты</span>Для кого</p>
+      <ul class="who">
+        <li>Хочешь освоить новую профессию и получать доход на создании контента</li>
+        <li>Мечтаешь работать с бизнесом, компаниями и экспертами</li>
+        <li>Хочешь научиться создавать стильные, экспертные и продающие Reels</li>
+        <li>Начинающий блогер и хочешь сама снимать и монтировать качественный контент</li>
+        <li>Хочешь развивать личный бренд и продвигать себя через соцсети</li>
+        <li>Ищешь направление, где можно совмещать творчество, свободу и заработок</li>
+      </ul>
+
+      <p class="label"><span class="script">за 2 месяца</span>Чему научишься</p>
+      <div class="learn">
+        <div><b>Контент и сценарии</b><p>Идеи, анализ аудитории, экспертные сценарии, цепляющие хуки.</p></div>
+        <div><b>Съёмка на телефон</b><p>Композиция, свет, ракурсы, настройки камеры, съёмка себя и других.</p></div>
+        <div><b>Монтаж в CapCut</b><p>От склеек до рекламного монтажа: анимация, эффекты, звук.</p></div>
+        <div><b>Работа с бизнесом</b><p>Анализ ниш и контент под задачи и аудиторию клиента.</p></div>
+        <div><b>Выход на рынок</b><p>Презентация услуг, поиск клиентов, стоимость работы.</p></div>
+      </div>
+
+      <div class="month"><h3>Первый месяц</h3><p>Фундамент Reels-мейкера · теория + практика</p></div>
+      <div class="mods">
+        <article class="mod"><span class="n">Неделя 1</span><h3>Погружение в мир Reels</h3><ul>
+          <li>Кто такой Reels-мейкер и как устроена профессия</li><li>Как работают Reels и алгоритмы Instagram</li><li>Виды контента: экспертный, продающий, развлекательный, личный</li><li>Поиск идей и анализ конкурентов</li><li>Определение целевой аудитории</li><li>Цепляющие первые секунды видео</li><li>Основы написания сценариев</li></ul></article>
+        <article class="mod"><span class="n">Неделя 2</span><h3>Сценарии и профессиональная съёмка</h3><ul>
+          <li>Структура экспертного Reels</li><li>Сторителлинг и подача информации</li><li>Механики удержания внимания</li><li>Построение кадра и композиция</li><li>Свет и ракурсы</li><li>Настройки камеры телефона</li><li>Разговорные и дополнительные кадры</li><li>Практика создания видеоконтента</li></ul></article>
+        <article class="mod"><span class="n">Неделя 3</span><h3>Личный бренд — первая съёмка</h3><ul>
+          <li>Как раскрывать себя через Reels</li><li>Как уверенно снимать себя и работать перед камерой</li><li>Личный и экспертный контент</li><li>Совместная выездная съёмка</li><li>Знакомство с CapCut на телефоне</li><li>Базовый монтаж: склейки, обрезка, музыка, текст</li><li>Твой первый собственный Reels</li></ul></article>
+        <article class="mod"><span class="n">Неделя 4</span><h3>Строительная ниша</h3><ul>
+          <li>Особенности строительного бизнеса</li><li>Целевая аудитория и потребности клиентов</li><li>Идеи и сценарии для строительных компаний</li><li>Экспертные и продающие видео</li><li>Выезд в строительную компанию</li><li>Съёмка объектов, процессов и специалистов</li><li>Монтаж экспертного Reels среднего уровня</li></ul></article>
+      </div>
+
+      <div class="month"><h3>Второй месяц</h3><p>Профессиональная работа с бизнесом · практика + продвинутый монтаж</p></div>
+      <div class="mods">
+        <article class="mod"><span class="n">Неделя 5</span><h3>Ниша детейлинга</h3><ul>
+          <li>Особенности автомобильной ниши</li><li>Целевая аудитория и услуги</li><li>Сценарии для детейлинг-центра</li><li>Эстетичная съёмка автомобилей</li><li>Детали, процессы и визуальные акценты</li><li>Выезд в детейлинг-центр</li><li>Динамичный монтаж</li><li>Анимация, ускорение и звуковые эффекты</li></ul></article>
+        <article class="mod"><span class="n">Неделя 6</span><h3>Ресторанный бизнес или лазерная эпиляция</h3><ul>
+          <li>Погружение в выбранную нишу</li><li>Анализ бизнеса и целевой аудитории</li><li>Экспертные и продающие сценарии</li><li>Съёмочный план</li><li>Выездная съёмка</li><li>Визуальная эстетика бренда</li><li>Коммерческий видеоконтент</li></ul></article>
+        <article class="mod"><span class="n">Неделя 7</span><h3>Продвинутый монтаж в CapCut</h3><ul>
+          <li>Многослойный монтаж</li><li>Keyframes</li><li>Анимация объектов и текста</li><li>Маски и сложные композиции</li><li>Профессиональные переходы</li><li>Speed Ramp — динамика скорости</li><li>Sound Design</li><li>Цветокоррекция</li><li>Полноценный рекламный Reels</li></ul></article>
+        <article class="mod"><span class="n">Неделя 8</span><h3>Выход в профессию</h3><ul>
+          <li>Создание собственного портфолио</li><li>Оформление страницы Reels-мейкера</li><li>Где и как искать первых клиентов</li><li>Как презентовать свои услуги</li><li>Коммуникация с бизнесом и сотрудничество</li><li>Формирование стоимости услуг</li><li>Выпускной проект и разбор работ</li></ul></article>
+      </div>
+
+      <p class="label"><span class="script">главная особенность обучения</span>Практика на реальных бизнесах</p>
+      <div class="niches">
+        <div class="niche"><span class="n">01</span><span class="w">Личный бренд</span><p>Снимаешь себя, рассказываешь свою историю и раскрываешь экспертность.</p></div>
+        <div class="niche"><span class="n">02</span><span class="w">Строительство</span><p>Красиво показываешь объекты, процессы, услуги и специалистов.</p></div>
+        <div class="niche"><span class="n">03</span><span class="w">Детейлинг</span><p>Динамичная визуальная съёмка автомобилей и эффектные коммерческие видео.</p></div>
+        <div class="niche"><span class="n">04</span><span class="w">Ресторан / лазер</span><p>Погружаешься в выбранную нишу и создаёшь рекламный контент для реального проекта.</p></div>
+      </div>
+
+      <p class="label"><span class="script">после двух месяцев у тебя будет</span>Результат</p>
+      <div class="gets">
+        <div class="get">Понимание полного цикла создания Reels — от идеи до готового видео</div>
+        <div class="get">Навык экспертных и продающих сценариев</div>
+        <div class="get">Умение самостоятельно снимать качественный контент на телефон</div>
+        <div class="get">Уверенное владение CapCut и продвинутым монтажом</div>
+        <div class="get">Практический опыт в нескольких бизнес-нишах</div>
+        <div class="get">База для старта работы Reels-мейкером</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <blockquote>Не просто снимай Reels. Научись создавать контент, за который бизнес готов платить.</blockquote>
+      <div class="sign">Окси</div>
+    </div>
+  </section>
+
+  <section class="final" id="go">
+    <div class="ph"><img loading="lazy" src="img/1768696082354-b87c9e91b54d-1600.jpg" alt=""></div>
+    <div class="final-in">
+      <h2><span class="script">ну что,</span>готова?</h2>
+      <p>Опыт не нужен. Главное — желание освоить новое и выйти на доход.</p>
+      <a class="tg big" data-tg href="https://t.me/oksifilm1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tgi"/></svg>Да, хочу учиться</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="year"></span> Окси</span><span>фото: Unsplash</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== НАСТРОЙКА: ник Окси в Telegram без @ ===== */
+const TELEGRAM = "oksifilm1";
+/* ================================================= */
+
+const toast = document.getElementById("toast");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.querySelectorAll("[data-tg]").forEach(a => {
+  if (TELEGRAM) { a.href = "https://t.me/" + TELEGRAM; a.target = "_blank"; a.rel = "noopener"; }
+  else a.addEventListener("click", e => {
+    e.preventDefault();
+    toast.textContent = "Ссылка на Telegram Окси скоро появится";
+    toast.classList.add("show"); clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+  });
+});
+
+/* шапка становится цветной после первого экрана */
+const bar = document.getElementById("top-bar"), hero = document.getElementById("hero");
+new IntersectionObserver(([e]) => bar.classList.toggle("solid", !e.isIntersecting), {rootMargin: "-70px 0px 0px 0px"}).observe(hero);
+</script>
+</body>
+</html>
