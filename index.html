@@ -69,6 +69,7 @@ p{max-width:60ch}
 .hero-meta .script{font-size:clamp(30px,3.4vw,44px);color:var(--powder);transform:rotate(-4deg);line-height:1}
 .hero-word{font-family:var(--display);color:var(--powder);font-size:clamp(64px,21vw,360px);line-height:.76;letter-spacing:-.045em;text-align:center;white-space:nowrap;margin-bottom:-.05em;user-select:none}
 .blob{position:absolute;z-index:3;right:8%;top:22%;width:clamp(80px,10vw,160px);filter:drop-shadow(0 24px 30px rgba(46,11,20,.45));animation:float 7s ease-in-out infinite}
+@media (max-width:600px){.hero .blob{top:auto;bottom:30%;right:6%;width:64px}}
 @keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}
 
 /* бегущая строка */
@@ -106,6 +107,7 @@ p{max-width:60ch}
 .fact{border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px}
 .fact b{font-family:var(--display);font-weight:400;font-size:22px;margin-right:6px}
 .prog-photo{aspect-ratio:4/5;border-radius:4px}
+.prog-photo img{object-position:50% 12%}
 .label{font-family:var(--display);font-size:clamp(28px,3.4vw,46px);margin:90px 0 30px;line-height:1}
 .label .script{font-size:.7em;display:block;margin-bottom:6px}
 
@@ -197,7 +199,7 @@ p{max-width:60ch}
 .who li::before{content:"✦";position:absolute;left:4px;color:var(--powder)}
 @media (max-width:960px){.learn{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.learn{grid-template-columns:1fr}.who{columns:1}}
-@media (max-width:860px){.prog-head{grid-template-columns:1fr}.prog-photo{aspect-ratio:4/3.4}}
+@media (max-width:860px){.prog-head{grid-template-columns:1fr}.prog-photo{aspect-ratio:4/4.6}}
 
 /* ниши — чистая типографика */
 .niches{margin-top:10px}
